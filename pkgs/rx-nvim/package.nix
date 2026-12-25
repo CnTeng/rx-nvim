@@ -71,7 +71,6 @@ wrapNeovimUnstable neovim-unwrapped {
       bamboo-nvim
       bufferline-nvim
       dropbar-nvim
-      fidget-nvim
       nvim-web-devicons
       lualine-nvim
       neo-tree-nvim

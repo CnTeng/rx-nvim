@@ -14,7 +14,9 @@ return {
     },
   },
   beforeAll = function()
-    vim.opt.formatexpr = "v:lua.require'conform'.formatexpr()"
+    vim.opt.formatexpr = function()
+      require("conform").formatexpr()
+    end
 
     local env = os.getenv("DISABLE_AUTOFORMAT")
     vim.g.disable_autoformat = env and env ~= "0"

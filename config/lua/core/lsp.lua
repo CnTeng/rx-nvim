@@ -1,13 +1,8 @@
-vim.keymap.del("n", "grn")
+vim.keymap.del("n", { "grn", "grx", "grr", "gri", "grt", "gO" })
 vim.keymap.del({ "n", "x" }, "gra")
-vim.keymap.del("n", "grx")
-vim.keymap.del("n", "grr")
-vim.keymap.del("n", "gri")
-vim.keymap.del("n", "grt")
-vim.keymap.del("n", "gO")
 
 vim.diagnostic.config({
-  virtual_lines = { current_line = true },
+  virtual_lines = { current_line = true, overflow = "wrap" },
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = "󰅚",
@@ -31,7 +26,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     if client:supports_method("textDocument/foldingRange") then
       local win = vim.api.nvim_get_current_win()
-      vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+      vim.wo[win][0].foldexpr = vim.lsp.foldexpr
+      vim.wo[win][0].foldtext = vim.lsp.foldtext
     end
 
     vim.keymap.set("n", "<leader>li", "<cmd>checkhealth vim.lsp<cr>", { buf = bufnr, desc = "Lsp info" })
@@ -74,5 +70,22 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.lsp.codelens.enable(not is_enabled)
       end, { buf = bufnr, desc = "Toggle code lens" })
     end
+  end,
+})
+
+vim.api.nvim_create_autocmd("LspProgress", {
+  callback = function(ev)
+    local value = ev.data.params.value
+    if not value then
+      return
+    end
+    vim.api.nvim_echo({ { value.message or "done" } }, false, {
+      id = "lsp." .. ev.data.params.token,
+      kind = "progress",
+      source = "vim.lsp",
+      title = value.title,
+      status = value.kind ~= "end" and "running" or "success",
+      percent = value.percentage,
+    })
   end,
 })

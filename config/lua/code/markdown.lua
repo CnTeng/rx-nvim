@@ -9,7 +9,7 @@ return {
         callback = function(args)
           vim.keymap.set("n", "<leader>cr", function()
             require("render-markdown").toggle()
-          end, { buffer = args.buf, desc = "Toggle markdown render" })
+          end, { buf = args.buf, desc = "Toggle markdown render" })
         end,
       })
     end,
@@ -43,7 +43,7 @@ return {
             "n",
             "<leader>cp",
             "<cmd>MarkdownPreviewToggle<cr>",
-            { buffer = args.buf, desc = "Toggle markdown preview" }
+            { buf = args.buf, desc = "Toggle markdown preview" }
           )
         end,
       })

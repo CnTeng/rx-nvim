@@ -4,7 +4,11 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Standed operations
-keymap("n", "<ESC>", "<cmd>noh<cr>", { noremap = true, desc = "No highlight" })
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+keymap("n", "<ESC>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear highlight and multicursors" })
 keymap("n", "<C-s>", "<cmd>w<cr>", { desc = "Write" })
 keymap("n", "<C-q>", "<cmd>q<cr>", { desc = "Quit" })
 keymap("n", "<leader>q", "<cmd>qa<cr>", { desc = "Quit all" })

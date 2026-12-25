@@ -20,7 +20,7 @@ return {
           end
         end,
         on_create = function(t)
-          vim.keymap.set("t", "\\\\", "<C-\\><C-N>", { buffer = t.bufnr, desc = "Exit normal mode" })
+          vim.keymap.set("t", "\\\\", "<C-\\><C-N>", { buf = t.bufnr, desc = "Exit normal mode" })
         end,
         open_mapping = [[<C-\>]],
         shading_factor = 2,

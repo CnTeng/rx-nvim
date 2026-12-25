@@ -1,12 +1,12 @@
 local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
 
-autocmd("TextYankPost", {
-  desc = "Highlight yanked text",
-  group = augroup("highlightyank", { clear = true }),
+autocmd({ "TextYankPost", "TextPutPost" }, {
+  desc = "Highlight yanked/put text",
+  group = augroup("highlight_op", { clear = true }),
   pattern = "*",
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 

@@ -9,10 +9,11 @@ vim.opt.foldtext = ""
 vim.opt.foldcolumn = "1"
 vim.opt.foldlevel = 99
 vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldexpr = vim.treesitter.foldexpr
 vim.opt.ignorecase = true
 vim.opt.jumpoptions = "stack"
 vim.opt.linebreak = true
+vim.opt.messagesopt:append("pager:<CR>,timeout:4000")
 vim.opt.mouse = ""
 vim.opt.number = true
 vim.opt.numberwidth = 2
@@ -41,4 +42,11 @@ vim.opt.updatetime = 300
 vim.opt.virtualedit = "block"
 vim.opt.wrap = false
 
-require("vim._core.ui2").enable()
+require("vim._core.ui2").enable({
+  msg = {
+    targets = {
+      default = "cmd",
+      progress = "msg",
+    },
+  },
+})

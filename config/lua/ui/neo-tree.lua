@@ -48,7 +48,7 @@ return {
         {
           event = "neo_tree_popup_input_ready",
           handler = function(args)
-            vim.keymap.set("i", "<Esc>", vim.cmd.stopinsert, { noremap = true, buffer = args.bufnr })
+            vim.keymap.set("i", "<Esc>", vim.cmd.stopinsert, { noremap = true, buf = args.bufnr })
           end,
         },
         { event = "file_moved", handler = on_move },
