@@ -15,7 +15,7 @@ return {
   },
   beforeAll = function()
     vim.opt.formatexpr = function()
-      require("conform").formatexpr()
+      return require("conform").formatexpr()
     end
 
     local env = os.getenv("DISABLE_AUTOFORMAT")
