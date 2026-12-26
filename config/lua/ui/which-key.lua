@@ -20,7 +20,6 @@ return {
           { "[", group = "prev" },
           { "]", group = "next" },
           { "g", group = "goto" },
-          { "gz", group = "surround" },
         },
       },
       win = { no_overlap = false },
