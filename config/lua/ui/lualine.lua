@@ -15,7 +15,9 @@ return {
         lualine_a = {
           {
             "mode",
-            icon = vim.bo.modified and "" or "",
+            fmt = function(str)
+              return (vim.bo.modified and " " or " ") .. str
+            end,
           },
         },
         lualine_b = {
